@@ -224,6 +224,22 @@
       .row { grid-template-columns: 1fr; }
     }
   </style>
+  <!-- Meta Pixel Code (SIRE Website Pixel) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '4179528602343640');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt=""
+    src="https://www.facebook.com/tr?id=4179528602343640&ev=PageView&noscript=1"></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
   <div class="wrap">
@@ -253,7 +269,7 @@
     <form class="card" id="inquiry-form" method="post" action="https://form.taxi/s/ukz5915a">
       <input type="hidden" name="_subject" value="New SIPM Owner Lead">
       <input type="hidden" name="_lang" value="en">
-      <input type="hidden" name="_next" id="next" value="">
+      <input type="hidden" name="_next" id="next" value="https://sipm-owner-inquiry.onrender.com/thanks.html">
       <input type="hidden" name="_replyto" id="replyto" value="">
       <input type="hidden" name="source" id="source" value="direct">
       <input type="text" name="_gotcha" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -364,7 +380,13 @@
       var sectionSingle = document.getElementById("section-single");
       var sectionPortfolio = document.getElementById("section-portfolio");
 
-      next.value = new URL("thanks.html", window.location.href).toString();
+      // Absolute thank-you URL on our own domain; keep ?ad= so the thank-you / Lead
+      // page keeps the ?ad= / source context.
+      var thanksUrl = new URL("thanks.html", window.location.origin + "/");
+      if (window.location.search) {
+        thanksUrl.search = window.location.search;
+      }
+      next.value = thanksUrl.toString();
 
       function setSectionState(section, active) {
         section.hidden = !active;
